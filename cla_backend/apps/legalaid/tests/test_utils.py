@@ -46,4 +46,3 @@ class SlaCustomBusinessHoursTestCase(TestCase):
     def test_custom_business_hours_2026(self, current_datetime_mock):
         next_business_day = get_next_business_day(date(2026, 12, 24))
         self.assertEqual(next_business_day, datetime(2026, 12, 29, 0, 0))
-        

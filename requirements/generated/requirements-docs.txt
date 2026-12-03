@@ -32,7 +32,7 @@ cffi==1.15.1
     # via cryptography
 chardet==4.0.0
     # via requests
-https://github.com/ministryofjustice/cla_common/archive/refs/tags/0.3.25.tar.gz
+https://github.com/ministryofjustice/cla_common/archive/refs/tags/0.3.26.tar.gz
     # via -r requirements/source/requirements-git.in
 configparser==4.0.2
     # via importlib-metadata

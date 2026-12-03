@@ -2,7 +2,7 @@ from datetime import date, datetime, time
 import mock
 
 from django.test import TestCase
-from legalaid.utils.sla import is_in_business_hours, operator_hours
+from legalaid.utils.sla import is_in_business_hours, operator_hours, get_next_business_day
 
 
 class SlaCustomBusinessHoursTestCase(TestCase):
@@ -41,3 +41,8 @@ class SlaCustomBusinessHoursTestCase(TestCase):
         slots = operator_hours.time_slots(self.new_years_eve)
         self.assertEquals(min(slots), datetime(self.year, 12, 31, 9, 0))
         self.assertEquals(max(slots), datetime(self.year, 12, 31, 16, 30))
+
+    @mock.patch("cla_common.call_centre_availability.current_datetime", return_value=datetime(2026, 12, 24))
+    def test_custom_business_hours_2026(self, current_datetime_mock):
+        next_business_day = get_next_business_day(date(2026, 12, 24))
+        self.assertEqual(next_business_day, datetime(2026, 12, 29, 0, 0))

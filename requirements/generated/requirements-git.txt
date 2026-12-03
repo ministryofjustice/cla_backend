@@ -139,7 +139,7 @@ charset-normalizer==3.4.6 \
     --hash=sha256:f98059e4fcd3e3e4e2d632b7cf81c2faae96c43c60b569e9c621468082f1d104 \
     --hash=sha256:fcce033e4021347d80ed9c66dcf1e7b1546319834b74445f561d2e2221de5659
     # via requests
-cla-common @ https://github.com/ministryofjustice/cla_common/archive/refs/tags/0.3.25.tar.gz \
+cla-common @ https://github.com/ministryofjustice/cla_common/archive/refs/tags/0.3.26.tar.gz \
     --hash=sha256:955ac3f69d72f01913fb959822e6856b4017a8c1335eefd3e1911a84465b417e
     # via -r requirements/source/requirements-git.in
 django==1.8.19 \

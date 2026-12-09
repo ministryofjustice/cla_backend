@@ -10,6 +10,8 @@ from cla_eventlog import event_registry
 
 
 class EventAPIMixin(object):
+    includes_groups = False
+
     def get_event_key(self):
         # getting the first event key in the registry as we don't know what's in there
         return event_registry._registry.keys()[0]
@@ -43,7 +45,11 @@ class EventAPIMixin(object):
         # building expected response data
         codes = []
         for code, code_data in action.codes.items():
-            codes.append({"code": code, "description": code_data["description"]})
+            item = {"code": code, "description": code_data["description"]}
+            if self.includes_groups:
+                item["group"] = code_data["group"] if "group" in code_data else ""
+                item["description"] = code_data["anr_description"] if "anr_description" in code_data else code_data["description"]
+            codes.append(item)
         self.assertItemsEqual(response.data, codes)
 
     def test_get_using_wrong_event_key_404(self):

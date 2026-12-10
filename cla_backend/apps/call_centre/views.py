@@ -598,7 +598,16 @@ class EODDetailsViewSet(
 
 
 class EventViewSet(CallCentrePermissionsViewSetMixin, BaseEventViewSet):
-    pass
+    def format_codes(self, codes):
+        return [
+            {
+                "code": code,
+                "description": code_data["anr_description"] if "anr_description" in code_data else code_data["description"],
+                "group": code_data["group"] if "group" in code_data else "",
+
+            }
+            for code, code_data in codes.items()
+        ]
 
 
 class ArticleViewSet(CallCentrePermissionsViewSetMixin, BaseArticleViewSet):

@@ -33,6 +33,7 @@ urlpatterns = patterns(
     url(r"^mi-survey-extract/$", views.mi_survey_extract, name="mi_survey_extract"),
     url(r"^mi-cb1-extract/$", views.mi_cb1_extract, name="mi_cb1_extract"),
     url(r"^mi-cb1-extract-sla-2/$", views.mi_cb1_extract_sla_2, name="mi_cb1_extract_sla_2"),
+     url(r"^mi-cb1-extract-sla-4/$", views.mi_cb1_extract_sla_4, name="mi_cb1_extract_sla_4"),
     url(r"^mi-cb1-extract-agilisys/$", views.mi_cb1_extract_agilisys, name="mi_cb1_extract_agilisys"),
     url(r"^mi-voice-extract/$", views.mi_voice_extract, name="mi_voice_extract"),
     url(r"^mi-digital-case-type-extract/$", views.mi_digital_case_type_extract, name="mi_digital_case_type_extract"),
@@ -58,5 +59,4 @@ urlpatterns = patterns(
     url(r"^mi-demographic-report/$", views.mi_demographic_report, name="mi_demographic_report"),
     url(r"^callback-time-slot-report/$", views.callback_time_slot_report, name="callback_time_slot_report"),
     url(r"^callback-progression-report/$", views.callback_progression_report, name="callback_progression_report"),
-    url(r"^callback-sla4-report/$", views.callback_report_performance, name="SLA 4 Report")
 )

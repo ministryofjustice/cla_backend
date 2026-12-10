@@ -1249,8 +1249,8 @@ def get_recursively(item, attribute):
     return value if value is not None else ""
 
 
-class callback_report_performance(SQLFileDateRangeReport):
-    QUERY_FILE = "callback_report_performance.sql"
+class MICB1ExtractSLA4(SQLFileDateRangeReport):
+    QUERY_FILE = "MICB1sSLA4.sql"
 
     def get_sql_params(self):
         from_date, to_date = self.date_range

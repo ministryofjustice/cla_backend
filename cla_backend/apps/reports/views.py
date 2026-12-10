@@ -42,6 +42,7 @@ from .forms import (
     CallbackTimeSlotReport,
     CallbackProgressionReport,
     WebContactCases,
+    callback_report_performance
 )
 
 from reports.models import Export
@@ -331,5 +332,6 @@ def web_contact_cases_report(request):
 
 
 @staff_member_required
-def callback_report_performance(request)->HttpResponse:
-    return report_view()
+@permission_required("legalaid.run_reports")
+def callback_report_performance(request):
+     return report_view(request, callback_report_performance, "SLA 4 Report")

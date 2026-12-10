@@ -1247,3 +1247,26 @@ def get_recursively(item, attribute):
     if remaining:
         return get_recursively(value, remaining)
     return value if value is not None else ""
+
+
+class callback_report_performance(SQLFileDateRangeReport):
+    QUERY_FILE = "callback_report_performance.sql"
+
+    def get_sql_params(self):
+        from_date, to_date = self.date_range
+        return {"from_date": from_date, "to_date": to_date}
+
+    def get_headers(self):
+        return [
+            "LAA reference",
+            "Case reference",
+            "Contact type",
+            "Date case created",
+            "Last modified date",
+            "Outcome code",
+            "Case category",
+            "Callback window start",
+            "Callback window end",
+            "Missed SLA",
+            "Missed SLA measure"
+        ]

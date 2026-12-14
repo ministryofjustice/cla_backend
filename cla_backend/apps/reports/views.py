@@ -163,8 +163,7 @@ def mi_cb1_extract_sla_2(request):
 @staff_member_required
 @permission_required("legalaid.run_reports")
 def mi_cb1_extract_sla_4(request):
-     return report_view(request, MICB1ExtractSLA4, "MI Case Extract SLA 4")
-
+    return report_view(request, MICB1ExtractSLA4, "MI Case Extract SLA 4")
 
 
 @staff_member_required
@@ -336,4 +335,3 @@ def delete_record(user_id, file_name):
 @permission_required("legalaid.run_reports")
 def web_contact_cases_report(request):
     return report_view(request, WebContactCases, "Web contact case export")
-

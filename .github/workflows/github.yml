@@ -37,7 +37,8 @@ on:
 
   workflow_dispatch:
 
-permissions: {}
+permissions:
+  contents: read
 
 jobs:
   archive:

@@ -1,7 +1,7 @@
 from cla_common.constants import REQUIRES_ACTION_BY
 
 from cla_eventlog import event_registry
-from cla_eventlog.constants import LOG_TYPES, LOG_LEVELS, LOG_ROLES
+from cla_eventlog.constants import LOG_TYPES, LOG_LEVELS, LOG_ROLES, EVENT_GROUPS
 from cla_eventlog.events import BaseEvent, None_if_owned_by_op_or_op_manager
 from cla_eventlog.models import Log
 
@@ -132,7 +132,7 @@ class SuspendCaseEvent(BaseEvent):
             "stops_timer": True,
             "order": 10,
             "set_requires_action_by": None_if_owned_by_op_or_op_manager,
-            "group": "interrupted",
+            "group": EVENT_GROUPS.INTERRUPTED,
             # Todo: use description after a&r is live
             "anr_description": "Not enough information to continue",
         },
@@ -144,7 +144,7 @@ class SuspendCaseEvent(BaseEvent):
             "stops_timer": True,
             "order": 20,
             "set_requires_action_by": None_if_owned_by_op_or_op_manager,
-            "group": "interrupted",
+            "group": EVENT_GROUPS.INTERRUPTED,
             # Todo: use description after a&r is live
             "anr_description": "Call ended by client",
         },
@@ -156,7 +156,7 @@ class SuspendCaseEvent(BaseEvent):
             "stops_timer": True,
             "order": 30,
             "set_requires_action_by": None_if_owned_by_op_or_op_manager,
-            "group": "interrupted",
+            "group": EVENT_GROUPS.INTERRUPTED,
             # Todo: use description after a&r is live
             "anr_description": "Call ended by operator",
         },
@@ -168,7 +168,7 @@ class SuspendCaseEvent(BaseEvent):
             "stops_timer": True,
             "order": 40,
             "set_requires_action_by": REQUIRES_ACTION_BY.OPERATOR_MANAGER,
-            "group": "escalation",
+            "group": EVENT_GROUPS.ESCALATION,
             # Todo: use description after a&r is live
             "anr_description": "Manager callback",
         },
@@ -180,7 +180,7 @@ class SuspendCaseEvent(BaseEvent):
             "order": 50,
             "stops_timer": True,
             "set_requires_action_by": None_if_owned_by_op_or_op_manager,
-            "group": "discard",
+            "group": EVENT_GROUPS.DISCARD,
             # Todo: use description after a&r is live
             "anr_description": "No longer needed",
         },
@@ -192,7 +192,7 @@ class SuspendCaseEvent(BaseEvent):
             "order": 60,
             "stops_timer": True,
             "set_requires_action_by": None_if_owned_by_op_or_op_manager,
-            "group": "discard",
+            "group": EVENT_GROUPS.DISCARD,
             # Todo: use description after a&r is live
             "anr_description": "Duplicate",
         },
@@ -204,7 +204,7 @@ class SuspendCaseEvent(BaseEvent):
             "stops_timer": True,
             "order": 70,
             "set_requires_action_by": None_if_owned_by_op_or_op_manager,
-            "group": "escalation",
+            "group": EVENT_GROUPS.ESCALATION,
             # Todo: use description after a&r is live
             "anr_description": "Manager-approved write off",
         },
@@ -216,7 +216,7 @@ class SuspendCaseEvent(BaseEvent):
             "stops_timer": True,
             "order": 80,
             "set_requires_action_by": None_if_owned_by_op_or_op_manager,
-            "group": "returning_client",
+            "group": EVENT_GROUPS.RETURNING_CLIENT,
             # Todo: use description after a&r is live
             "anr_description": "Returned from provider: send back to same",
         },
@@ -228,7 +228,7 @@ class SuspendCaseEvent(BaseEvent):
             "stops_timer": True,
             "order": 90,
             "set_requires_action_by": None_if_owned_by_op_or_op_manager,
-            "group": "returning_client",
+            "group": EVENT_GROUPS.RETURNING_CLIENT,
             # Todo: use description after a&r is live
             "anr_description": "Signpost to same help again",
         },
@@ -258,7 +258,7 @@ class SuspendCaseEvent(BaseEvent):
             "stops_timer": True,
             "order": 120,
             "set_requires_action_by": None_if_owned_by_op_or_op_manager,
-            "group": "interrupted",
+            "group": EVENT_GROUPS.INTERRUPTED,
             # Todo: use description after a&r is live
             "anr_description": "Client could not pass security questions",
         },
@@ -270,7 +270,7 @@ class SuspendCaseEvent(BaseEvent):
             "stops_timer": True,
             "order": 130,
             "set_requires_action_by": None_if_owned_by_op_or_op_manager,
-            "group": "returning_client",
+            "group": EVENT_GROUPS.RETURNING_CLIENT,
             # Todo: use description after a&r is live
             "anr_description": "Returned from provider: do not send back to same, see notes",
         },
@@ -282,7 +282,7 @@ class SuspendCaseEvent(BaseEvent):
             "stops_timer": True,
             "order": 140,
             "set_requires_action_by": None_if_owned_by_op_or_op_manager,
-            "group": "escalation",
+            "group": EVENT_GROUPS.ESCALATION,
             # Todo: use description after a&r is live
             "anr_description": "Client blocked from this service",
         },
@@ -294,7 +294,7 @@ class SuspendCaseEvent(BaseEvent):
             "stops_timer": True,
             "order": 150,
             "set_requires_action_by": None_if_owned_by_op_or_op_manager,
-            "group": "returning_client",
+            "group": EVENT_GROUPS.RETURNING_CLIENT,
             # Todo: use description after a&r is live
             "anr_description": "Returned from provider that no longer provides legal aid"
         },

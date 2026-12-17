@@ -248,13 +248,22 @@ class EligibilityCheckSerializer(EligibilityCheckSerializerBase):
 
 
 class LogSerializer(LogSerializerBase):
-    description = serializers.SerializerMethodField()
+    description = serializers.ReadOnlyField()
+    group = serializers.ReadOnlyField()
+    event_type = serializers.ReadOnlyField()
+    anr_description = serializers.ReadOnlyField()
 
     class Meta(LogSerializerBase.Meta):
-        fields = ("code", "created_by", "created", "notes", "type", "level", "timer", "patch", "description")
+        fields = ("code", "created_by", "created", "notes", "type", "level", "timer", "patch", "description", "group", "event_type", "anr_description")
 
-    def get_description(self, log):
-        return event_registry.event_registry.all().get(log.code, {}).get("description", "")
+    def to_representation(self, instance):
+        data = super(LogSerializer, self).to_representation(instance)
+        events = event_registry.event_registry.all()
+        data["description"] = events.get(data["code"], {}).get("description", "")
+        data["anr_description"] = events.get(data["code"], {}).get("anr_description", data["description"])
+        data["group"] = events.get(data["code"], {}).get("group", "")
+        data["event_type"] = events.get(data["code"], {}).get("event_type", "")
+        return data
 
 
 class CaseSerializer(CaseSerializerFull):

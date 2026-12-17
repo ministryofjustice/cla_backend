@@ -259,10 +259,11 @@ class LogSerializer(LogSerializerBase):
     def to_representation(self, instance):
         data = super(LogSerializer, self).to_representation(instance)
         events = event_registry.event_registry.all()
-        data["description"] = events.get(data["code"], {}).get("description", "")
-        data["anr_description"] = events.get(data["code"], {}).get("anr_description", data["description"])
-        data["group"] = events.get(data["code"], {}).get("group", "")
-        data["event_type"] = events.get(data["code"], {}).get("event_type", "")
+        event = events.get(data["code"], {})
+        data["description"] = event.get("description", "")
+        data["anr_description"] = event.get("anr_description", data["description"])
+        data["group"] = event.get("group", "")
+        data["event_type"] = event.get("event_type", "")
         return data
 
 

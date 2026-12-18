@@ -24,3 +24,10 @@ LOG_ROLES = Choices(
     ("OPERATOR", "operator", "operator"),
     ("SPECIALIST", "specialist", "special"),
 )
+
+EVENT_GROUPS = Choices(
+    ("DISCARD", "discard", "discard"),
+    ("INTERRUPTED", "interrupted", "interrupted"),
+    ("ESCALATION", "escalation", "escalation"),
+    ("RETURNING_CLIENT", "returning_client", "returning_client"),
+)

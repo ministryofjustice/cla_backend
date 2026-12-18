@@ -5,4 +5,4 @@ from cla_eventlog.tests.test_views import EventAPIMixin
 
 
 class EventViewSetTestCase(CLAOperatorAuthBaseApiTestMixin, EventAPIMixin, APITestCase):
-    pass
+    includes_groups = True

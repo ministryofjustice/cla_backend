@@ -58,6 +58,7 @@ class EventRegistry(object):
         # checking that each code in codes has the right format
         for code in event_cls.codes.values():
             is_code_valid(code)
+            code["event_type"] = event_cls.key
 
         self._registry[event_cls.key] = event_cls
 

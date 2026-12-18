@@ -602,7 +602,8 @@ class EventViewSet(CallCentrePermissionsViewSetMixin, BaseEventViewSet):
         return [
             {
                 "code": code,
-                "description": code_data["anr_description"] if "anr_description" in code_data else code_data["description"],
+                "description": code_data["description"],
+                "anr_description": code_data["anr_description"] if "anr_description" in code_data else code_data["description"],
                 "group": code_data["group"] if "group" in code_data else "",
 
             }

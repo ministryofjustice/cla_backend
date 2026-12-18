@@ -48,7 +48,7 @@ class EventAPIMixin(object):
             item = {"code": code, "description": code_data["description"]}
             if self.includes_groups:
                 item["group"] = code_data["group"] if "group" in code_data else ""
-                item["description"] = code_data["anr_description"] if "anr_description" in code_data else code_data["description"]
+                item["anr_description"] = code_data["anr_description"] if "anr_description" in code_data else item["description"]
             codes.append(item)
         self.assertItemsEqual(response.data, codes)
 

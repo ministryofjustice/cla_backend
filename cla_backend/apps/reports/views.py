@@ -42,6 +42,7 @@ from .forms import (
     CallbackTimeSlotReport,
     CallbackProgressionReport,
     WebContactCases,
+    MICB1ExtractSLA4
 )
 
 from reports.models import Export
@@ -157,6 +158,12 @@ def mi_cb1_extract(request):
 @permission_required("legalaid.run_reports")
 def mi_cb1_extract_sla_2(request):
     return report_view(request, MICB1ExtractSLA2, "MI CB1 Extract SLA 2")
+
+
+@staff_member_required
+@permission_required("legalaid.run_reports")
+def mi_cb1_extract_sla_4(request):
+    return report_view(request, MICB1ExtractSLA4, "MI Case Extract SLA 4")
 
 
 @staff_member_required
